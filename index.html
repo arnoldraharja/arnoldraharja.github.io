@@ -1,1 +1,592 @@
-  <h1>Portfolio coming soon</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arnold Raharja, Tech Consultant based in Jakarta</title>
+
+<!-- EDIT: meta description (shows in Google results, keep under 160 characters) -->
+<meta name="description" content="Arnold Raharja is a tech consultant based in Jakarta helping teams turn unclear problems into systems that ship. Selected work, skills and contact.">
+<meta name="theme-color" content="#131313">
+
+<!-- EDIT: social preview (when someone shares your link on LinkedIn/WhatsApp) -->
+<meta property="og:title" content="Arnold Raharja, Tech Consultant">
+<meta property="og:description" content="Selected work and contact details.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arnoldraharja.github.io/">
+<!-- <meta property="og:image" content="https://arnoldraharja.github.io/assets/og.png"> -->
+
+<!-- Favicon: simple inline SVG, swap for assets/favicon.png later if you like -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23131313'/%3E%3Cpath d='M9 24 16 8l7 16M11.5 19h9' stroke='%239db4ff' stroke-width='2.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<!-- Fonts: Instrument Serif (display) + Hanken Grotesk (body). Falls back to system fonts if blocked. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+
+<style>
+/* ==========================================================
+   DESIGN TOKENS
+   Change the accent here and it updates everywhere.
+   ========================================================== */
+:root {
+  --bg:        #131313;   /* page background */
+  --surface:   #1c1c1c;   /* raised areas: inputs, placeholders */
+  --line:      #2f2f2f;   /* dividers and borders */
+  --text:      #f2f2f2;   /* main text */
+  --muted:     #a8a8a8;   /* secondary text (contrast about 8:1 on bg) */
+  --accent:    #9db4ff;   /* the ONE accent color */
+  --accent-ink:#0f1530;   /* text on top of accent buttons */
+
+  --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-body:    "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --wrap: 68rem;
+  --pad:  clamp(1.25rem, 5vw, 3rem);
+  --section: clamp(4.5rem, 11vw, 8rem);
+}
+
+/* ==========================================================
+   BASE
+   ========================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+p { margin: 0 0 1em; max-width: 62ch; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; margin: 0; line-height: 1.05; letter-spacing: -0.01em; }
+h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 2.5rem; }
+h3 { font-size: 1.6rem; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--pad); }
+section { padding-block: var(--section) 0; }
+section[id] { scroll-margin-top: 4rem; }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.skip {
+  position: absolute; left: 1rem; top: -4rem;
+  background: var(--accent); color: var(--accent-ink);
+  padding: .6rem 1rem; font-weight: 600; z-index: 10; text-decoration: none;
+}
+.skip:focus { top: 1rem; }
+
+/* ==========================================================
+   HEADER
+   ========================================================== */
+.site-header {
+  position: sticky; top: 0; z-index: 5;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 3.5rem; gap: 1rem; }
+.brand { font-family: var(--font-display); font-size: 1.35rem; text-decoration: none; }
+.nav { display: flex; gap: clamp(.9rem, 3vw, 1.75rem); font-size: .95rem; }
+.nav a { color: var(--muted); text-decoration: none; padding: .4rem 0; transition: color .2s; }
+.nav a:hover { color: var(--text); }
+@media (max-width: 34rem) { .nav a:nth-child(3) { display: none; } } /* hide Testimonials link on small phones to keep nav on one line */
+
+/* ==========================================================
+   HERO
+   The one memorable moment: very large serif headline,
+   everything else stays quiet.
+   ========================================================== */
+.hero { padding-top: clamp(4rem, 12vw, 9rem); }
+.hero h1 {
+  font-size: clamp(2.9rem, 9.5vw, 6.75rem);
+  max-width: 15ch;
+  line-height: .98;
+}
+.hero .lede { font-size: clamp(1.1rem, 2.2vw, 1.3rem); color: var(--muted); margin-top: 2rem; max-width: 46ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; align-items: center; margin-top: 2.5rem; }
+
+.btn {
+  display: inline-block;
+  background: var(--accent); color: var(--accent-ink);
+  font-weight: 600; text-decoration: none;
+  padding: .9rem 1.6rem; border-radius: 999px; border: 0;
+  font: inherit; font-weight: 600; cursor: pointer;
+  transition: transform .2s, background-color .2s;
+}
+.btn:hover { transform: translateY(-2px); background: #b4c4ff; }
+.link-quiet { color: var(--muted); text-underline-offset: 4px; transition: color .2s; }
+.link-quiet:hover { color: var(--text); }
+
+.hero-meta { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 1rem 3rem; color: var(--muted); font-size: .95rem; }
+.hero-meta strong { display: block; color: var(--text); font-weight: 500; }
+
+/* One page-load sequence, hero only */
+@media (prefers-reduced-motion: no-preference) {
+  .hero > .wrap > * { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; }
+  .hero > .wrap > :nth-child(2) { animation-delay: .1s; }
+  .hero > .wrap > :nth-child(3) { animation-delay: .2s; }
+  .hero > .wrap > :nth-child(4) { animation-delay: .3s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+}
+
+/* ==========================================================
+   SELECTED WORK
+   An index, not a card grid: each row opens to show
+   problem, approach and outcome.
+   ========================================================== */
+.work-list { border-top: 1px solid var(--line); }
+.case { border-bottom: 1px solid var(--line); }
+.case summary {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .25rem 2rem;
+  align-items: baseline;
+  padding: 1.6rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+.case summary::-webkit-details-marker { display: none; }
+.case summary:hover h3 { color: var(--accent); }
+.case h3 { transition: color .2s; font-size: clamp(1.5rem, 3.4vw, 2.2rem); }
+.case .sector { grid-column: 1; color: var(--muted); font-size: .95rem; }
+.case .headline-metric { grid-column: 2; grid-row: 1 / span 2; text-align: right; align-self: center; }
+.headline-metric b { display: block; font-family: var(--font-display); font-weight: 400; font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1; color: var(--accent); }
+.headline-metric span { color: var(--muted); font-size: .85rem; }
+
+/* Plus/minus indicator is a real signal of open/closed state */
+.case summary h3::after { content: "+"; display: inline-block; margin-left: .6rem; color: var(--muted); font-family: var(--font-body); font-size: .7em; vertical-align: .1em; }
+.case[open] summary h3::after { content: "\2212"; }
+
+.case-body { display: grid; gap: 2rem; padding: .5rem 0 2.5rem; }
+@media (min-width: 52rem) { .case-body { grid-template-columns: 1.4fr 1fr; gap: 3rem; } }
+.case-body dl { margin: 0; }
+.case-body dt { font-weight: 600; margin-top: 1.25rem; }
+.case-body dt:first-child { margin-top: 0; }
+.case-body dd { margin: .25rem 0 0; color: var(--muted); max-width: 56ch; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); gap: 1.5rem 1rem; align-content: start; }
+.metrics li b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 2.2rem; line-height: 1.1; }
+.metrics li span { color: var(--muted); font-size: .9rem; }
+.case-meta { grid-column: 1 / -1; color: var(--muted); font-size: .9rem; }
+.case-link { grid-column: 1 / -1; }
+
+/* ==========================================================
+   ABOUT & SKILLS
+   ========================================================== */
+.about-grid { display: grid; gap: 3rem; }
+@media (min-width: 52rem) { .about-grid { grid-template-columns: 20rem 1fr; gap: 5rem; } }
+.portrait {
+  aspect-ratio: 4 / 5; width: 100%; max-width: 20rem;
+  background: var(--surface); border: 1px dashed var(--line);
+  display: grid; place-items: center; text-align: center;
+  color: var(--muted); font-size: .9rem; padding: 1rem;
+}
+.portrait img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
+.skills { display: grid; gap: 1.75rem 3rem; margin: 2.5rem 0; }
+@media (min-width: 40rem) { .skills { grid-template-columns: repeat(3, 1fr); } }
+.skills h3 { font-family: var(--font-body); font-size: 1rem; font-weight: 600; margin-bottom: .6rem; letter-spacing: 0; }
+.skills li { color: var(--muted); padding: .15rem 0; }
+.philosophy { border-top: 1px solid var(--line); padding-top: 1.75rem; }
+.philosophy h3 { margin-bottom: 1rem; }
+.philosophy li { padding: .5rem 0; max-width: 58ch; }
+.philosophy li b { font-weight: 600; }
+.philosophy li span { color: var(--muted); }
+
+/* ==========================================================
+   TESTIMONIALS
+   ========================================================== */
+.quotes { display: grid; gap: 3rem; }
+@media (min-width: 52rem) { .quotes { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
+blockquote { margin: 0; padding-left: 1.25rem; border-left: 2px solid var(--accent); }
+blockquote p { font-family: var(--font-display); font-size: 1.45rem; line-height: 1.3; margin-bottom: 1rem; }
+blockquote footer { color: var(--muted); font-size: .95rem; }
+blockquote footer b { color: var(--text); font-weight: 500; display: block; }
+
+/* ==========================================================
+   CONTACT
+   ========================================================== */
+.contact-grid { display: grid; gap: 3rem; }
+@media (min-width: 52rem) { .contact-grid { grid-template-columns: 1fr 1.1fr; gap: 5rem; } }
+.email-big { font-family: var(--font-display); font-size: clamp(1.6rem, 4.5vw, 2.4rem); text-decoration-color: var(--accent); text-underline-offset: 6px; word-break: break-word; }
+.links { margin-top: 2rem; display: grid; gap: .5rem; }
+.links a { color: var(--muted); text-underline-offset: 4px; transition: color .2s; width: fit-content; }
+.links a:hover { color: var(--text); }
+
+form { display: grid; gap: 1.25rem; }
+label { display: block; font-weight: 500; font-size: .95rem; margin-bottom: .4rem; }
+input, textarea {
+  width: 100%; font: inherit; color: var(--text);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: .8rem 1rem; transition: border-color .2s;
+}
+input:hover, textarea:hover { border-color: #4a4a4a; }
+input:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+textarea { min-height: 9rem; resize: vertical; }
+.hp { position: absolute; left: -9999px; }   /* spam trap field, leave hidden */
+#form-status { min-height: 1.5em; color: var(--muted); margin: 0; }
+#form-status.ok { color: var(--accent); }
+#form-status.err { color: #ffb4a8; }
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+footer.site-footer { margin-top: var(--section); border-top: 1px solid var(--line); padding-block: 2rem; color: var(--muted); font-size: .9rem; }
+footer.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
+
+/* ==========================================================
+   PLACEHOLDER HELPER (delete this block + the button + the
+   small script at the bottom when your copy is final)
+   ========================================================== */
+body.show-ph [data-ph] { outline: 1px dashed var(--accent); outline-offset: 4px; background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.ph-toggle {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 20;
+  font: inherit; font-size: .85rem; cursor: pointer;
+  background: var(--surface); color: var(--text);
+  border: 1px solid var(--line); border-radius: 999px; padding: .5rem .9rem;
+}
+.ph-toggle[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Arnold Raharja, back to top">Arnold Raharja</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#testimonials">Testimonials</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ======================= HERO ======================= -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <!-- EDIT: headline. Formula: who you help + what you do for them. Keep it under ~14 words. -->
+      <h1 data-ph>I help clients turn unclear business problems into working digital systems.</h1>
+
+      <!-- EDIT: one or two sentences. What you actually do and what the client gets. -->
+      <p class="lede" data-ph>I am a tech consultant in the financial services industry domain. Project management, solution architecture, business analysis, and a sprinkle of software development experience.</p>
+
+      <div class="hero-actions">
+        <!-- EDIT: primary call to action. Points to the contact section; change to a Calendly link if you prefer. -->
+        <a class="btn" href="#contact">Let's connect!</a>
+        <a class="link-quiet" href="#work">See selected works</a>
+      </div>
+
+      <div class="hero-meta">
+        <!-- EDIT: quick facts. Remove or add as you like. -->
+        <div><strong data-ph>🌍 Jakarta, Indonesia</strong></div>
+        <div><strong data-ph>💼 Synpulse</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SELECTED WORK ======================= -->
+  <section id="work" aria-labelledby="work-h">
+    <div class="wrap">
+      <h2 id="work-h">Selected works</h2>
+
+      <div class="work-list">
+
+        <!-- ===== CASE STUDY 1 =====
+             To add another project: copy everything from <details> to </details> and paste it below.
+             To remove one: delete the whole block. Aim for 3 to 5. -->
+        <details class="case" name="cases">
+          <summary>
+            <h3 data-ph>Project name one</h3>
+            <span class="sector" data-ph>Sector or client type, 2026</span>
+            <!-- EDIT: your single strongest number for this project -->
+            <div class="headline-metric"><b data-ph>-40%</b><span data-ph>cycle time</span></div>
+          </summary>
+          <div class="case-body">
+            <dl>
+              <dt>Problem</dt>
+              <dd data-ph>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</dd>
+              <dt>Approach</dt>
+              <dd data-ph>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</dd>
+              <dt>Outcome</dt>
+              <dd data-ph>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.</dd>
+            </dl>
+            <!-- EDIT: 2 to 4 measurable results -->
+            <ul class="metrics">
+              <li><b data-ph>-40%</b><span data-ph>Cycle time</span></li>
+              <li><b data-ph>3x</b><span data-ph>Throughput</span></li>
+              <li><b data-ph>Rp 0M</b><span data-ph>Annual savings</span></li>
+            </ul>
+            <p class="case-meta" data-ph>My role: Lorem ipsum. Team: 0 people. Tools: Lorem, Ipsum, Dolor.</p>
+            <!-- OPTIONAL: image slot. Upload to assets/ and uncomment.
+            <img src="assets/case-1.jpg" alt="Describe what the image shows" width="1200" height="700" loading="lazy">
+            -->
+            <!-- OPTIONAL: link to a full write-up or repo
+            <a class="case-link link-quiet" href="https://example.com">Read the full case study</a>
+            -->
+          </div>
+        </details>
+
+        <!-- ===== CASE STUDY 2 ===== -->
+        <details class="case" name="cases">
+          <summary>
+            <h3 data-ph>Project name two</h3>
+            <span class="sector" data-ph>Sector or client type, 2025</span>
+            <div class="headline-metric"><b data-ph>+28%</b><span data-ph>conversion</span></div>
+          </summary>
+          <div class="case-body">
+            <dl>
+              <dt>Problem</dt>
+              <dd data-ph>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</dd>
+              <dt>Approach</dt>
+              <dd data-ph>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</dd>
+              <dt>Outcome</dt>
+              <dd data-ph>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.</dd>
+            </dl>
+            <ul class="metrics">
+              <li><b data-ph>+28%</b><span data-ph>Conversion</span></li>
+              <li><b data-ph>12 wks</b><span data-ph>Delivery</span></li>
+              <li><b data-ph>98%</b><span data-ph>Adoption</span></li>
+            </ul>
+            <p class="case-meta" data-ph>My role: Lorem ipsum. Team: 0 people. Tools: Lorem, Ipsum, Dolor.</p>
+          </div>
+        </details>
+
+        <!-- ===== CASE STUDY 3 ===== -->
+        <details class="case" name="cases">
+          <summary>
+            <h3 data-ph>Project name three</h3>
+            <span class="sector" data-ph>Sector or client type, 2025</span>
+            <div class="headline-metric"><b data-ph>6 wks</b><span data-ph>to launch</span></div>
+          </summary>
+          <div class="case-body">
+            <dl>
+              <dt>Problem</dt>
+              <dd data-ph>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</dd>
+              <dt>Approach</dt>
+              <dd data-ph>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</dd>
+              <dt>Outcome</dt>
+              <dd data-ph>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.</dd>
+            </dl>
+            <ul class="metrics">
+              <li><b data-ph>6 wks</b><span data-ph>To launch</span></li>
+              <li><b data-ph>-15 hrs</b><span data-ph>Manual work / week</span></li>
+              <li><b data-ph>0</b><span data-ph>Critical defects</span></li>
+            </ul>
+            <p class="case-meta" data-ph>My role: Lorem ipsum. Team: 0 people. Tools: Lorem, Ipsum, Dolor.</p>
+          </div>
+        </details>
+
+        <!-- ===== CASE STUDY 4 ===== -->
+        <details class="case" name="cases">
+          <summary>
+            <h3 data-ph>Project name four</h3>
+            <span class="sector" data-ph>Sector or client type, 2024</span>
+            <div class="headline-metric"><b data-ph>Rp 0M</b><span data-ph>saved yearly</span></div>
+          </summary>
+          <div class="case-body">
+            <dl>
+              <dt>Problem</dt>
+              <dd data-ph>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore.</dd>
+              <dt>Approach</dt>
+              <dd data-ph>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo.</dd>
+              <dt>Outcome</dt>
+              <dd data-ph>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla.</dd>
+            </dl>
+            <ul class="metrics">
+              <li><b data-ph>Rp 0M</b><span data-ph>Annual savings</span></li>
+              <li><b data-ph>-60%</b><span data-ph>Report time</span></li>
+            </ul>
+            <p class="case-meta" data-ph>My role: Lorem ipsum. Team: 0 people. Tools: Lorem, Ipsum, Dolor.</p>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= ABOUT & SKILLS ======================= -->
+  <section id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <h2 id="about-h">About</h2>
+      <div class="about-grid">
+
+        <!-- EDIT: portrait. Upload assets/portrait.jpg (about 800x1000px, under 200 KB), then replace the text
+             inside this div with:
+             <img src="assets/portrait.jpg" alt="Portrait of Arnold Raharja" width="800" height="1000" loading="lazy"> -->
+        <div class="portrait" data-ph>Portrait slot<br>(4:5, black and white works best)</div>
+
+        <div>
+          <!-- EDIT: 2 short paragraphs. Who you are, what you've done, what you want more of. -->
+          <p data-ph>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio praesent libero. Sed cursus ante dapibus diam, sed nisi nulla quis sem at nibh elementum imperdiet.</p>
+          <p data-ph>Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa vestibulum lacinia arcu eget nulla.</p>
+
+          <!-- EDIT: group your tools into 3 buckets. Keep each list to 4 to 6 items. -->
+          <div class="skills">
+            <div>
+              <h3>Strategy</h3>
+              <ul data-ph>
+                <li>Lorem ipsum</li><li>Dolor sit amet</li><li>Consectetur</li><li>Adipiscing elit</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Delivery</h3>
+              <ul data-ph>
+                <li>Sed do eiusmod</li><li>Tempor incididunt</li><li>Ut labore</li><li>Et dolore</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Tools</h3>
+              <ul data-ph>
+                <li>Magna aliqua</li><li>Ut enim</li><li>Minim veniam</li><li>Quis nostrud</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- EDIT: 3 principles. Bold line, then one short sentence. -->
+          <div class="philosophy">
+            <h3>How I work</h3>
+            <ul>
+              <li data-ph><b>Lorem ipsum first.</b> <span>Dolor sit amet, consectetur adipiscing elit sed do.</span></li>
+              <li data-ph><b>Sed ut perspiciatis.</b> <span>Unde omnis iste natus error sit voluptatem.</span></li>
+              <li data-ph><b>Nemo enim ipsam.</b> <span>Voluptatem quia voluptas sit aspernatur aut odit.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= TESTIMONIALS ======================= -->
+  <section id="testimonials" aria-labelledby="testimonials-h">
+    <div class="wrap">
+      <h2 id="testimonials-h">What collaborators say</h2>
+      <div class="quotes">
+        <!-- EDIT: ask for permission before using names. Keep each quote to 1 to 2 sentences. -->
+        <blockquote>
+          <p data-ph>“Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod tempor.”</p>
+          <footer><b data-ph>Full Name</b><span data-ph>Job title, Company</span></footer>
+        </blockquote>
+        <blockquote>
+          <p data-ph>“Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.”</p>
+          <footer><b data-ph>Full Name</b><span data-ph>Job title, Company</span></footer>
+        </blockquote>
+        <blockquote>
+          <p data-ph>“Duis aute irure dolor in reprehenderit in voluptate velit esse.”</p>
+          <footer><b data-ph>Full Name</b><span data-ph>Job title, Company</span></footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CONTACT ======================= -->
+  <section id="contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <h2 id="contact-h">Let’s talk</h2>
+      <div class="contact-grid">
+
+        <div>
+          <p data-ph>Lorem ipsum dolor sit amet. Tell me what you’re trying to fix and I’ll reply within two working days.</p>
+          <!-- EDIT: your real email (both the href and the visible text) -->
+          <a class="email-big" href="mailto:hello@example.com" data-ph>hello@example.com</a>
+          <!-- EDIT: your real links. Delete any you don't use. -->
+          <div class="links">
+            <a href="https://www.linkedin.com/in/your-handle" rel="noopener" data-ph>LinkedIn</a>
+            <a href="https://github.com/arnoldraharja" rel="noopener">GitHub</a>
+            <a href="assets/Arnold-Raharja-CV.pdf" data-ph>Download CV (PDF)</a>
+          </div>
+        </div>
+
+        <!-- CONTACT FORM
+             A static site has no server, so the form needs a free helper service.
+             1) Sign up at formspree.io, create a form, copy its ID (looks like xyzabcde).
+             2) Replace YOUR_FORM_ID below. Submissions then arrive in your email.
+             Until you do that, the form shows a message instead of sending. -->
+        <form id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" data-ph>
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div>
+            <label for="message">What do you need help with?</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="company">Leave this empty</label>
+            <input id="company" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <div>
+            <button class="btn" type="submit">Send message</button>
+          </div>
+          <p id="form-status" role="status" aria-live="polite"></p>
+        </form>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span>&copy; <span id="year">2026</span> Arnold Raharja</span>
+    <span>Jakarta, Indonesia</span>
+  </div>
+</footer>
+
+<!-- PLACEHOLDER HELPER: click to outline every spot you still need to edit. Delete before final. -->
+<button class="ph-toggle" id="ph-toggle" type="button" aria-pressed="false">Show placeholders</button>
+
+<script>
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Placeholder highlighter (delete with the button above when done)
+  var phBtn = document.getElementById('ph-toggle');
+  phBtn.addEventListener('click', function () {
+    var on = document.body.classList.toggle('show-ph');
+    phBtn.setAttribute('aria-pressed', on);
+    phBtn.textContent = on ? 'Hide placeholders' : 'Show placeholders';
+  });
+
+  // Contact form: sends in the background and shows a status message
+  var form = document.getElementById('contact-form');
+  var status = document.getElementById('form-status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    status.className = '';
+    if (form.action.indexOf('YOUR_FORM_ID') !== -1) {
+      status.className = 'err';
+      status.textContent = 'Form not connected yet. Add your Formspree ID in index.html.';
+      return;
+    }
+    status.textContent = 'Sending…';
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+      .then(function (r) {
+        if (r.ok) { form.reset(); status.className = 'ok'; status.textContent = 'Message sent. I’ll reply within two working days.'; }
+        else { throw new Error('bad response'); }
+      })
+      .catch(function () {
+        status.className = 'err';
+        status.textContent = 'Could not send. Email me directly at the address on the left.';
+      });
+  });
+</script>
+</body>
+</html>
